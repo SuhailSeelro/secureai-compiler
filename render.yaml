@@ -1,0 +1,12 @@
+# Render Blueprint: one free Docker web service serving the API and the web app.
+services:
+  - type: web
+    name: secureai-compiler
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: SECUREAI_PUBLIC_DEMO
+        value: "true"
