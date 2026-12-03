@@ -1,0 +1,11 @@
+# Netlify settings for the browser-only demo (no server needed). Nothing to configure in the Netlify UI.
+[build]
+  command = "npm run build:static"
+  publish = "dist-static"
+  environment = { NODE_VERSION = "22", VITE_STATIC_DEMO = "true" }
+
+# The Pyodide runtime files are versioned, so they can be cached for a long time (makes repeat visits fast).
+[[headers]]
+  for = "/pyodide/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
